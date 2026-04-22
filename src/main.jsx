@@ -4,13 +4,16 @@ import './index.css'
 import App from './App.jsx'
 // react router and render 
 import { RouterProvider } from "react-router/dom";
-import Root from './Root/Root.jsx';
-import BooksPage from './Pages/Bookspage.jsx'
-import HomePage from './Pages/HomePage.jsx'
+
 import { router } from './Routes/Routes.jsx';
+import BookProvider from './Context/BookContext.jsx';
+import { ToastContainer } from 'react-toastify';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* <App /> */}
-    <RouterProvider router={router} />
+    <BookProvider>
+      <RouterProvider router={router} />
+      <ToastContainer />
+    </BookProvider>
   </StrictMode>,
 )
